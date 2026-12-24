@@ -1,6 +1,13 @@
-import os
+"""Wi-Fi router excuse entry for make.fun.
+
+The router excuse is a single line, at most 160 characters, written to
+/output/entry.txt. The excuse itself is exactly: Lag.
+"""
+
+from pathlib import Path
 
 ENTRY = "Lag."
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
 def validate(entry: str) -> str:
@@ -17,9 +24,8 @@ def validate(entry: str) -> str:
 
 def main():
     entry = validate(ENTRY)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(entry + "\n")
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(entry + "\n", encoding="utf-8")
     print(entry)
 
 
